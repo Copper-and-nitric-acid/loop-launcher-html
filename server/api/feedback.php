@@ -94,6 +94,6 @@ try {
         'message' => '留言已提交，审核后显示',
     ], 201);
 } catch (Throwable $e) {
-    error_log('[PCLA API] feedback failed: ' . $e->getMessage());
+    error_log('[LOOP API] feedback failed: ' . $e->getMessage());
     fail('留言保存失败，请稍后再试', 500);
 }

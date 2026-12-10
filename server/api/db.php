@@ -1,7 +1,7 @@
 <?php
 /**
  * SQLite 连接与自动建表。
- * 数据库默认位于 api/../storage/pcla.sqlite。
+ * 数据库默认位于 api/../storage/loop.sqlite。
  */
 
 declare(strict_types=1);

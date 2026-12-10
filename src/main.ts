@@ -246,8 +246,8 @@ function setupSupportPrompt(): void {
   const dialog = qs<HTMLDialogElement>('#support-dialog');
   if (!dialog) return;
 
-  const ACK_KEY = 'pcla.support.ack';
-  const SNOOZE_KEY = 'pcla.support.snooze';
+  const ACK_KEY = 'loop.support.ack';
+  const SNOOZE_KEY = 'loop.support.snooze';
 
   const shouldPrompt = (): boolean => {
     try {

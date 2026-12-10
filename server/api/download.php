@@ -50,7 +50,7 @@ try {
     }
 } catch (Throwable $e) {
     // 统计失败不应该挡住下载
-    error_log('[PCLA API] download stats failed: ' . $e->getMessage());
+    error_log('[LOOP API] download stats failed: ' . $e->getMessage());
 }
 
 if (($_GET['format'] ?? '') === 'json') {

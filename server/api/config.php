@@ -1,6 +1,6 @@
 <?php
 /**
- * PCLA API 默认配置
+ * LOOP API 默认配置
  *
  * 不要把真实口令写进这个文件！在 api/ 下新建 config.local.php：
  *
@@ -11,15 +11,15 @@
  *   ];
  *
  * config.local.php 已被 .gitignore 忽略。也可以用环境变量
- * PCLA_ADMIN_TOKEN / PCLA_IP_SALT / PCLA_DB_PATH 覆盖。
+ * LOOP_ADMIN_TOKEN / LOOP_IP_SALT / LOOP_DB_PATH 覆盖。
  */
 
 declare(strict_types=1);
 
 $config = [
-    'admin_token' => getenv('PCLA_ADMIN_TOKEN') ?: 'change-me-please',
-    'ip_salt' => getenv('PCLA_IP_SALT') ?: 'change-me-salt',
-    'db_path' => getenv('PCLA_DB_PATH') ?: __DIR__ . '/../storage/pcla.sqlite',
+    'admin_token' => getenv('LOOP_ADMIN_TOKEN') ?: 'change-me-please',
+    'ip_salt' => getenv('LOOP_IP_SALT') ?: 'change-me-salt',
+    'db_path' => getenv('LOOP_DB_PATH') ?: __DIR__ . '/../storage/loop.sqlite',
 
     // 同一个 IP 在这个时间窗口内重复点击，只记一次下载
     'download_dedupe_seconds' => 20,
@@ -30,8 +30,8 @@ $config = [
 
     // 允许跨域调用 API 的站点（前后端同域时可以留空）
     'allowed_origins' => [
-        'https://pcla.localhost.cc',
-        'https://pcla.pntr.dev',
+        'https://loop.localhost.cc',
+        'https://loop.pntr.dev',
         'https://copper-and-nitric-acid.github.io',
         'http://localhost:8123',
         'http://127.0.0.1:8123',
@@ -52,7 +52,7 @@ if (is_file($localFile)) {
     }
 }
 
-define('APP_NAME', 'PCLA API');
+define('APP_NAME', 'LOOP API');
 define('APP_TIMEZONE', 'Asia/Shanghai');
 define('ADMIN_TOKEN', (string)$config['admin_token']);
 define('IP_SALT', (string)$config['ip_salt']);

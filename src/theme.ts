@@ -1,6 +1,6 @@
 type Theme = 'dark' | 'light';
 
-const STORAGE_KEY = 'pcla-theme';
+const STORAGE_KEY = 'loop-theme';
 
 function apply(theme: Theme): void {
   const root = document.documentElement;

@@ -32,7 +32,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'OPTIONS') {
 }
 
 set_exception_handler(static function (Throwable $e): void {
-    error_log('[PCLA API] ' . $e->getMessage());
+    error_log('[LOOP API] ' . $e->getMessage());
     if (!headers_sent()) {
         json_out(['ok' => false, 'error' => '服务器内部错误，请稍后再试'], 500);
     }

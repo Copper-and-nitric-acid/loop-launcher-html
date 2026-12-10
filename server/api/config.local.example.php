@@ -10,6 +10,6 @@ declare(strict_types=1);
 return [
     'admin_token' => '换成你自己的后台口令',
     'ip_salt' => '换成一段随机字符串',
-    // 'db_path' => __DIR__ . '/../storage/pcla.sqlite',
+    // 'db_path' => __DIR__ . '/../storage/loop.sqlite',
     // 'allowed_origins' => ['https://你的域名'],
 ];

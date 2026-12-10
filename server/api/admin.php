@@ -11,7 +11,7 @@ require __DIR__ . '/_bootstrap.php';
 header('Content-Security-Policy: default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; form-action \'self\'; base-uri \'none\'; frame-ancestors \'none\'');
 
 $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['SERVER_PORT'] ?? '') === '443');
-session_name('PCLASESSID');
+session_name('LOOPSESSID');
 session_set_cookie_params([
     'lifetime' => 0,
     'path' => '/',
@@ -41,7 +41,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && !$setupRequired) {
         $token = (string)($_POST['token'] ?? '');
         if ($token !== '' && hash_equals(ADMIN_TOKEN, $token)) {
             session_regenerate_id(true);
-            $_SESSION['pcla_admin'] = true;
+            $_SESSION['loop_admin'] = true;
             $_SESSION['csrf'] = bin2hex(random_bytes(24));
             redirect_self();
         }
@@ -51,7 +51,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && !$setupRequired) {
         $_SESSION = [];
         session_destroy();
         redirect_self();
-    } elseif (in_array($action, ['approve', 'reject', 'delete'], true) && !empty($_SESSION['pcla_admin'])) {
+    } elseif (in_array($action, ['approve', 'reject', 'delete'], true) && !empty($_SESSION['loop_admin'])) {
         $csrf = (string)($_POST['csrf'] ?? '');
         if ($csrf === '' || !hash_equals((string)($_SESSION['csrf'] ?? ''), $csrf)) {
             http_response_code(400);
@@ -73,7 +73,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && !$setupRequired) {
     }
 }
 
-$loggedIn = !empty($_SESSION['pcla_admin']);
+$loggedIn = !empty($_SESSION['loop_admin']);
 $csrf = (string)($_SESSION['csrf'] ?? '');
 if ($loggedIn && $csrf === '') {
     $csrf = bin2hex(random_bytes(24));
@@ -99,7 +99,7 @@ $rows = $loggedIn
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
-<title>PCLA 后台</title>
+<title>LOOP 后台</title>
 <style>
     :root { color-scheme: dark; }
     * { box-sizing: border-box; }
@@ -150,7 +150,7 @@ $rows = $loggedIn
 <?php elseif (!$loggedIn): ?>
     <div class="login">
         <div class="card">
-            <h1>PCLA 后台</h1>
+            <h1>LOOP 后台</h1>
             <p class="muted">输入 config.php 里配置的管理口令。</p>
             <form method="post" style="margin-top:16px">
                 <input type="hidden" name="action" value="login" />
@@ -164,7 +164,7 @@ $rows = $loggedIn
 <?php else: ?>
     <div class="topbar">
         <div>
-            <h1>PCLA 后台</h1>
+            <h1>LOOP 后台</h1>
             <p class="muted">反馈审核 · 下载统计</p>
         </div>
         <form method="post">

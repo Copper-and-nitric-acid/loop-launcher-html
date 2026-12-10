@@ -1,4 +1,4 @@
--- PCLA API · SQLite schema
+-- LOOP API · SQLite schema
 -- 首次请求任意 API 时会自动执行，无需手动导入。
 
 CREATE TABLE IF NOT EXISTS downloads (

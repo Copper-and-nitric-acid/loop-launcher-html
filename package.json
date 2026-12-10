@@ -1,8 +1,8 @@
 {
-  "name": "pcla-html",
+  "name": "loop-launcher-html",
   "version": "1.0.0",
   "private": true,
-  "description": "PCLA — 一个用 HTML / CSS / TypeScript 写成的 Minecraft 网页启动器",
+  "description": "Loop Launcher 官网 — 产品介绍、下载、更新日志与反馈",
   "type": "module",
   "scripts": {
     "build": "esbuild src/main.ts --bundle --format=esm --target=es2020 --outfile=assets/app.js --minify",

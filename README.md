@@ -1,6 +1,6 @@
-# PCLA 官网
+# LOOP 官网
 
-PCLA（Plain Craft Launcher for Android）的官方产品与下载页面。
+Loop Launcher（原名 Plain Craft Launcher for Android，缩写 LOOP）的官方产品与下载页面。
 
 - 纯静态站点：HTML + CSS + TypeScript（esbuild 打包）
 - 页面内容：产品介绍、设备体检说明、界面预览、下载、更新日志、常见问题
@@ -36,5 +36,5 @@ GitHub Pages 只能托管静态文件，跑不了 PHP；需要把 `server/api/` 
 
 ## 说明
 
-PCLA 是第三方、非官方项目，与 Mojang Studios、Microsoft 及 PCL 官方无关。
+LOOP 是第三方、非官方项目，与 Mojang Studios、Microsoft 及 PCL 官方无关。
 Minecraft 是 Mojang Studios 的商标。

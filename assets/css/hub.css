@@ -1,5 +1,5 @@
 /* =========================================================
-   PCLA — hub.css
+   LOOP — hub.css
    下载中心 + 下载后的正版提示弹窗
    ========================================================= */
 
@@ -49,14 +49,14 @@
   box-shadow: 0 34px 70px -40px rgba(20, 50, 100, 0.25);
 }
 
-.hub-card.pcla {
+.hub-card.loop {
   border-color: rgba(200, 245, 109, 0.26);
   background:
     radial-gradient(360px 220px at 100% 0%, rgba(200, 245, 109, 0.12), transparent 70%),
     linear-gradient(165deg, rgba(200, 245, 109, 0.07), rgba(255, 255, 255, 0.012));
 }
 
-.hub-card.pcla::after {
+.hub-card.loop::after {
   content: "";
   position: absolute;
   right: -30px;

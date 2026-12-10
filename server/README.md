@@ -1,4 +1,4 @@
-# PCLA PHP 后端
+# LOOP PHP 后端
 
 一个可以直接丢到 PHP 空间就能跑的小后端，不需要 MySQL：
 
@@ -149,7 +149,7 @@ document.querySelector('#feedback-form').addEventListener('submit', async (event
 - 管理接口需要 `X-Admin-Token`；后台页用会话 + CSRF。
 - 默认口令是 `change-me-please`，后台会拒绝登录，部署前必须修改。
 - 如果套了 Cloudflare，`REMOTE_ADDR` 可能是 Cloudflare 的 IP；需要按主机环境改用 `CF-Connecting-IP`，不要直接信任任意 `X-Forwarded-For`。
-- SQLite 单机足够用；每天备份一次 `storage/pcla.sqlite` 即可。
+- SQLite 单机足够用；每天备份一次 `storage/loop.sqlite` 即可。
 
 ## 本地测试
 
